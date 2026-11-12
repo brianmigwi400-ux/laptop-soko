@@ -3,6 +3,12 @@ import { notFound } from "next/navigation";
 import { laptops, formatPrice } from "@/lib/data";
 import ShareButton from "@/components/ShareButton";
 
+export function generateStaticParams() {
+  return laptops.map((laptop) => ({
+    id: String(laptop.id),
+  }));
+}
+
 export default async function LaptopDetail({ params }) {
   const { id } = await params;
   const laptop = laptops.find((l) => String(l.id) === id);
